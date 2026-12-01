@@ -215,15 +215,14 @@
     <div class="skeleton"></div>
   </div>
 
-  <div class="footer-note">Read-only &mdash; add, update or complete tasks by asking Claude in the "All Things Kerv" project.<br>Data lives in GitHub Issues on <span id="repoName">rm501-code/kerv-todo</span>.</div>
+  <div class="footer-note">Read-only &mdash; add, update or complete tasks by asking Claude in the "All Things Kerv" project.<br>Data lives in <code>tasks.json</code> on <span id="repoName">rm501-code/kerv-todo</span>.</div>
 
 </div>
 
 <script>
 (function(){
   "use strict";
-  var REPO = "rm501-code/kerv-todo";
-  var API = "https://api.github.com/repos/" + REPO + "/issues?state=all&per_page=100";
+  var DATA_URL = "tasks.json";
 
   var STREAMS = {
     "microsoft-alliance": { label: "Microsoft Alliance", color: "#7215C9" },
@@ -264,60 +263,32 @@
   function startOfDay(d){ var x = new Date(d); x.setHours(0,0,0,0); return x; }
   function daysBetween(a,b){ return Math.round((startOfDay(b) - startOfDay(a)) / 86400000); }
 
-  function parseIssue(issue){
-    var stream = "other", stakeholder = "self", status = null, due = null, ready = false;
-    (issue.labels || []).forEach(function(l){
-      var name = (typeof l === "string" ? l : l.name) || "";
-      var parts = name.split(":");
-      if(parts.length < 2) return;
-      var prefix = parts[0].trim().toLowerCase();
-      var value = parts.slice(1).join(":").trim().toLowerCase();
-      if(prefix === "stream" && STREAMS[value]) stream = value;
-      else if(prefix === "stakeholder" && STAKEHOLDERS[value]) stakeholder = value;
-      else if(prefix === "status" && STATUS_LABELS[value]) status = value;
-      else if(prefix === "due" && /^\d{4}-\d{2}-\d{2}$/.test(value)) due = value;
-      else if(prefix === "ready" && value === "yes") ready = true;
-    });
-    var closed = issue.state === "closed";
-    if(closed) status = "done";
-    else if(!status) status = "not-started";
+  function normalizeTask(raw){
+    var stream = STREAMS[raw.stream] ? raw.stream : "other";
+    var stakeholder = STAKEHOLDERS[raw.stakeholder] ? raw.stakeholder : "self";
+    var status = raw.status === "done" ? "done" : (STATUS_LABELS[raw.status] ? raw.status : "not-started");
+    var due = /^\d{4}-\d{2}-\d{2}$/.test(raw.due || "") ? raw.due : null;
 
     return {
-      id: issue.number,
-      title: issue.title,
-      body: issue.body || "",
-      url: issue.html_url,
-      closed: closed,
-      closedAt: issue.closed_at,
-      createdAt: issue.created_at,
+      id: raw.id,
+      title: raw.title || "(untitled task)",
+      body: raw.notes || "",
+      closed: status === "done",
+      closedAt: raw.closedAt || null,
+      createdAt: raw.createdAt || null,
       stream: stream,
       stakeholder: stakeholder,
       status: status,
       due: due,
-      ready: ready
+      ready: !!raw.ready
     };
   }
 
   function fetchAllIssues(){
-    var results = [];
-    function fetchPage(url){
-      return fetch(url, { headers: { "Accept": "application/vnd.github+json" } }).then(function(res){
-        if(!res.ok){
-          if(res.status === 403) throw new Error("rate-limited");
-          throw new Error("http-" + res.status);
-        }
-        return res.json().then(function(data){
-          data.forEach(function(issue){
-            if(!issue.pull_request) results.push(issue);
-          });
-          var link = res.headers.get("Link") || "";
-          var m = link.match(/<([^>]+)>;\s*rel="next"/);
-          if(m && results.length < 500) return fetchPage(m[1]);
-          return results;
-        });
-      });
-    }
-    return fetchPage(API);
+    return fetch(DATA_URL, { cache: "no-store" }).then(function(res){
+      if(!res.ok) throw new Error("http-" + res.status);
+      return res.json();
+    });
   }
 
   function populateFilterOptions(){
@@ -437,8 +408,7 @@
         html += '<span class="chip chip-stakeholder">' + escapeHtml(STAKEHOLDERS[t.stakeholder]) + '</span>';
         if(t.ready) html += '<span class="chip chip-ready">Stakeholder-ready</span>';
         html += '</div>';
-        html += '<div class="notes" style="display:none">' + (t.body ? escapeHtml(t.body).replace(/\n/g,"<br>") : '<em>No notes.</em>') +
-          '<br><a class="task-link" href="' + t.url + '" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>';
+        html += '<div class="notes" style="display:none">' + (t.body ? escapeHtml(t.body).replace(/\n/g,"<br>") : '<em>No notes.</em>') + '</div>';
         html += '</div>';
       });
       html += '</div>';
@@ -460,9 +430,9 @@
 
   function load(){
     setLoadingState(true);
-    document.getElementById("subtitle").textContent = "Syncing with GitHub…";
-    fetchAllIssues().then(function(issues){
-      allTasks = issues.map(parseIssue);
+    document.getElementById("subtitle").textContent = "Loading your tasks…";
+    fetchAllIssues().then(function(raw){
+      allTasks = raw.map(normalizeTask);
       computeStats(allTasks);
       render();
       var now = new Date();
@@ -471,12 +441,9 @@
       setLoadingState(false);
     }).catch(function(err){
       setLoadingState(false);
-      var msg = err && err.message === "rate-limited"
-        ? "GitHub API rate limit reached — try again shortly."
-        : "Couldn't reach GitHub right now.";
       document.getElementById("subtitle").textContent = "Sync failed";
       document.getElementById("list").innerHTML =
-        '<div class="state-msg">' + escapeHtml(msg) + '</div>';
+        '<div class="state-msg">Couldn’t load tasks.json right now.</div>';
     });
   }
 
