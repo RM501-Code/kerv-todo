@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerv To-Do</title>
+<meta name="description" content="Ryan's portfolio to-do dashboard">
+<meta name="theme-color" content="#7215C9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kerv To-Do">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7215C9;
+    --light-purple:#C08AFF;
+    --dark:#2B2640;
+    --grey:#75708F;
+    --bg:#F6F3FB;
+    --card-bg:#FFFFFF;
+    --card-fill:#FAF7FF;
+    --border:#E7DEF7;
+    --text:#2B2640;
+    --text-muted:#75708F;
+    --red:#D8434E;
+    --red-bg:#FBE7E8;
+    --amber:#B9790A;
+    --amber-bg:#FBF0DC;
+    --green:#1E8E5A;
+    --green-bg:#E2F5EC;
+    --blue:#2E6FDE;
+    --blue-bg:#E7EFFD;
+    --link:#7215C9;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1B1726;
+      --card-bg:#241F33;
+      --card-fill:#2A2440;
+      --border:#3B3356;
+      --text:#F1ECFB;
+      --text-muted:#A79FC2;
+      --red-bg:#3A1F22;
+      --amber-bg:#3A2F15;
+      --green-bg:#153324;
+      --blue-bg:#182A44;
+      --link:#C08AFF;
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+  body{
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    padding-bottom:40px;
+  }
+  .hero{
+    margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px))) 20px calc(-1 * max(16px, env(safe-area-inset-right,0px)));
+    margin-top:calc(-1 * env(safe-area-inset-top,0px));
+    padding-top:calc(env(safe-area-inset-top,0px) + 28px);
+    padding-bottom:22px;
+    background:linear-gradient(135deg, #8A2EDB, #6710A8);
+    color:#fff;
+  }
+  .hero-inner{
+    max-width:760px;margin:0 auto;
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  }
+  .hero h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em;}
+  .hero p{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.95);}
+  .refresh-btn{
+    background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.3);color:#fff;
+    border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;cursor:pointer;
+    display:flex;align-items:center;gap:6px;flex-shrink:0;
+  }
+  .refresh-btn:active{background:rgba(255,255,255,0.28);}
+  .refresh-icon{width:13px;height:13px;}
+  .refresh-icon.spin{animation:spin 0.8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .wrap{max-width:760px;margin:0 auto;}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+  .stat-card{
+    background:var(--card-bg);border:1px solid var(--border);border-radius:14px;
+    padding:14px 10px;text-align:center;
+  }
+  .stat-num{font-size:26px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;}
+  .stat-label{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:4px;line-height:1.3;}
+  .stat-card.overdue .stat-num{color:var(--red);}
+  .stat-card.week .stat-num{color:var(--amber);}
+  .stat-card.done .stat-num{color:var(--green);}
+
+  .filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .filters::-webkit-scrollbar{display:none;}
+  .pill-btn{
+    flex-shrink:0;border:1px solid var(--border);background:var(--card-bg);color:var(--text);
+    border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+  }
+  .pill-btn.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+
+  .select-row{display:flex;gap:8px;margin-bottom:18px;}
+  select{
+    flex:1;min-width:0;border:1px solid var(--border);background:var(--card-bg);color:var(--text);
+    border-radius:10px;padding:8px 8px;font-size:12.5px;font-weight:500;font-family:inherit;
+  }
+
+  .group{margin-bottom:18px;}
+  .group-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-left:2px;}
+  .group-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .group-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);}
+  .group-count{font-size:12px;color:var(--text-muted);margin-left:auto;font-weight:600;}
+
+  .task{
+    background:var(--card-bg);border:1px solid var(--border);border-radius:14px;
+    padding:13px 14px;margin-bottom:8px;cursor:pointer;
+  }
+  .task.is-done{opacity:0.6;}
+  .task.is-done .task-title{text-decoration:line-through;}
+  .task-top{display:flex;align-items:flex-start;gap:10px;}
+  .task-title{font-size:14.5px;font-weight:600;flex:1;min-width:0;line-height:1.35;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .chip{
+    font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .chip-status.not-started{background:var(--blue-bg);color:var(--blue);}
+  .chip-status.in-progress{background:var(--blue-bg);color:var(--blue);}
+  .chip-status.waiting{background:var(--amber-bg);color:var(--amber);}
+  .chip-status.done{background:var(--green-bg);color:var(--green);}
+  .chip-due{background:var(--card-fill);color:var(--text-muted);}
+  .chip-due.overdue{background:var(--red-bg);color:var(--red);}
+  .chip-due.soon{background:var(--amber-bg);color:var(--amber);}
+  .chip-stakeholder{background:var(--card-fill);color:var(--text-muted);}
+  .chip-ready{background:var(--green-bg);color:var(--green);}
+
+  .notes{
+    margin-top:10px;padding-top:10px;border-top:1px solid var(--border);
+    font-size:13px;color:var(--text-muted);line-height:1.5;white-space:pre-wrap;
+  }
+  .notes a{color:var(--link);}
+  .task-link{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--link);text-decoration:none;}
+
+  .empty, .state-msg{
+    text-align:center;padding:48px 20px;color:var(--text-muted);
+  }
+  .empty-icon{font-size:34px;margin-bottom:10px;}
+  .empty h2{font-size:16px;color:var(--text);margin:0 0 6px;}
+  .empty p{font-size:13px;line-height:1.5;margin:0;max-width:320px;margin:0 auto;}
+
+  .skeleton{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;height:64px;margin-bottom:8px;position:relative;overflow:hidden;}
+  .skeleton::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg, transparent, rgba(114,21,201,0.08), transparent);
+    animation:shimmer 1.3s infinite;
+  }
+  @keyframes shimmer{from{transform:translateX(-100%);}to{transform:translateX(100%);}}
+
+  .footer-note{text-align:center;font-size:11.5px;color:var(--text-muted);margin-top:24px;line-height:1.6;}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--card-bg);}
+  table.task-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;}
+  table.task-table th{
+    text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);
+    padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:var(--card-bg);
+  }
+  table.task-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+  table.task-table tr:last-child td{border-bottom:none;}
+  table.task-table tr.row-done td{opacity:0.55;}
+  table.task-table tr.row-done .t-title{text-decoration:line-through;}
+  table.task-table tbody tr{cursor:pointer;}
+  table.task-table tbody tr:hover td{background:var(--card-fill);}
+  .t-title{font-weight:600;min-width:200px;}
+  .t-stream-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+  .t-due.overdue{color:var(--red);font-weight:700;}
+  .t-due.soon{color:var(--amber);font-weight:700;}
+  .t-status-text{font-weight:600;}
+  .t-status-text.not-started{color:var(--blue);}
+  .t-status-text.in-progress{color:var(--blue);}
+  .t-status-text.waiting{color:var(--amber);}
+  .t-status-text.done{color:var(--green);}
+  tr.table-notes-row td{background:var(--card-fill);font-size:12.5px;color:var(--text-muted);white-space:pre-wrap;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Kerv To-Do</h1>
+      <p id="subtitle">Loading your tasks&hellip;</p>
+    </div>
+    <button class="refresh-btn" id="refreshBtn" aria-label="Refresh">
+      <svg class="refresh-icon" id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      Sync
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat-card overdue"><div class="stat-num" id="statOverdue">&ndash;</div><div class="stat-label">Overdue</div></div>
+    <div class="stat-card week"><div class="stat-num" id="statWeek">&ndash;</div><div class="stat-label">Due this<br>week</div></div>
+    <div class="stat-card done"><div class="stat-num" id="statDone">&ndash;</div><div class="stat-label">Completed<br>this week</div></div>
+  </div>
+
+  <div class="filters" id="quickFilters">
+    <button class="pill-btn active" data-quick="all">All</button>
+    <button class="pill-btn" data-quick="today">Today</button>
+    <button class="pill-btn" data-quick="week">This week</button>
+    <button class="pill-btn" data-quick="overdue">Overdue</button>
+  </div>
+
+  <div class="select-row">
+    <select id="streamFilter"><option value="">All streams</option></select>
+    <select id="stakeholderFilter"><option value="">All stakeholders</option></select>
+    <select id="statusFilter">
+      <option value="">All statuses</option>
+      <option value="not-started">Not started</option>
+      <option value="in-progress">In progress</option>
+      <option value="waiting">Waiting on someone</option>
+      <option value="done">Done</option>
+    </select>
+  </div>
+
+  <div class="filters" id="viewToggle" style="margin-bottom:14px;">
+    <button class="pill-btn active" data-view="cards">Cards</button>
+    <button class="pill-btn" data-view="table">Table</button>
+  </div>
+
+  <div id="list">
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+  </div>
+
+  <div class="footer-note">Read-only &mdash; add, update or complete tasks by asking Claude in the "All Things Kerv" project.<br>Tasks live in <code>src/tasks.js</code> on <span id="repoName">rm501-code/kerv-todo</span>.</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STREAMS = {
+    "microsoft-alliance": { label: "Microsoft Alliance", color: "#7215C9" },
+    "cx-translate":       { label: "CX Translate",        color: "#2E6FDE" },
+    "cx-vizz":            { label: "CX Vizz",              color: "#D6336C" },
+    "cx-email":           { label: "CX Email",             color: "#F08C00" },
+    "cx-connect":         { label: "CX Connect",           color: "#0CA678" },
+    "cx-suite":           { label: "CX Suite (cross-product)", color: "#495C83" },
+    "cx-consultancy":     { label: "CX Consultancy",       color: "#B9790A" },
+    "encrypted-sip":      { label: "Encrypted SIP",        color: "#C0392B" },
+    "provisioning":       { label: "Provisioning",         color: "#8E44AD" },
+    "admin":              { label: "Admin",                color: "#75708F" },
+    "other":              { label: "Other",                color: "#95A5A6" }
+  };
+  var STAKEHOLDERS = {
+    "kara-howard": "Kara Howard", "david-groves": "David Groves", "jules-barrow": "Jules Barrow",
+    "rufus-grig": "Rufus Grig", "katrina-king": "Katrina King", "gareth-porter": "Gareth Porter",
+    "dan-ovens": "Dan Ovens", "gary-muchmore": "Gary Muchmore", "sam": "Sam", "cherry": "Cherry",
+    "braiden": "Braiden", "taimur": "Taimur", "jas": "Jas", "katie-simmons": "Katie Simmons",
+    "self": "Self"
+  };
+  var STATUS_LABELS = {
+    "not-started": "Not started",
+    "in-progress": "In progress",
+    "waiting": "Waiting on someone",
+    "done": "Done"
+  };
+
+  var allTasks = [];
+  var quickFilter = "all";
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function startOfDay(d){ var x = new Date(d); x.setHours(0,0,0,0); return x; }
+  function daysBetween(a,b){ return Math.round((startOfDay(b) - startOfDay(a)) / 86400000); }
+
+  function normalizeTask(raw){
+    var stream = STREAMS[raw.stream] ? raw.stream : "other";
+    var stakeholder = STAKEHOLDERS[raw.stakeholder] ? raw.stakeholder : "self";
+    var status = raw.status === "done" ? "done" : (STATUS_LABELS[raw.status] ? raw.status : "not-started");
+    var due = /^\d{4}-\d{2}-\d{2}$/.test(raw.due || "") ? raw.due : null;
+
+    return {
+      id: raw.id,
+      title: raw.title || "(untitled task)",
+      body: raw.notes || "",
+      closed: status === "done",
+      closedAt: raw.closed || null,
+      createdAt: raw.created || null,
+      stream: stream,
+      stakeholder: stakeholder,
+      status: status,
+      due: due,
+      ready: !!raw.ready
+    };
+  }
+
+  var RAW_TASKS = /*__TASKS__*/[];
+  var BUILT_AT = "/*__BUILT__*/";
+
+  function populateFilterOptions(){
+    var streamSel = document.getElementById("streamFilter");
+    Object.keys(STREAMS).forEach(function(key){
+      var o = document.createElement("option");
+      o.value = key; o.textContent = STREAMS[key].label;
+      streamSel.appendChild(o);
+    });
+    var stakeSel = document.getElementById("stakeholderFilter");
+    Object.keys(STAKEHOLDERS).forEach(function(key){
+      var o = document.createElement("option");
+      o.value = key; o.textContent = STAKEHOLDERS[key];
+      stakeSel.appendChild(o);
+    });
+  }
+
+  function computeStats(tasks){
+    var today = new Date();
+    var overdue = 0, week = 0, doneWeek = 0;
+    tasks.forEach(function(t){
+      if(!t.closed && t.due){
+        var d = daysBetween(today, new Date(t.due + "T00:00:00"));
+        if(d < 0) overdue++;
+        else if(d <= 6) week++;
+      }
+      if(t.closed && t.closedAt){
+        var cd = daysBetween(new Date(t.closedAt), today);
+        if(cd <= 6 && cd >= 0) doneWeek++;
+      }
+    });
+    document.getElementById("statOverdue").textContent = overdue;
+    document.getElementById("statWeek").textContent = week;
+    document.getElementById("statDone").textContent = doneWeek;
+  }
+
+  function dueChipInfo(due, closed){
+    if(!due) return null;
+    var today = new Date();
+    var d = daysBetween(today, new Date(due + "T00:00:00"));
+    var dateObj = new Date(due + "T00:00:00");
+    var label = dateObj.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    var cls = "chip-due";
+    if(!closed){
+      if(d < 0) { cls += " overdue"; label = "Overdue · " + label; }
+      else if(d <= 6) { cls += " soon"; label = (d === 0 ? "Today" : d === 1 ? "Tomorrow" : "Due " + label); }
+      else { label = "Due " + label; }
+    } else {
+      label = "Was due " + label;
+    }
+    return { cls: cls, label: label };
+  }
+
+  function matchesQuickFilter(t){
+    if(quickFilter === "all") return true;
+    if(!t.due) return false;
+    var today = new Date();
+    var d = daysBetween(today, new Date(t.due + "T00:00:00"));
+    if(quickFilter === "today") return !t.closed && d === 0;
+    if(quickFilter === "overdue") return !t.closed && d < 0;
+    if(quickFilter === "week") return !t.closed && d >= 0 && d <= 6;
+    return true;
+  }
+
+  var viewMode = "cards";
+  try {
+    var savedView = localStorage.getItem("kervtodo_view");
+    if(savedView === "cards" || savedView === "table") viewMode = savedView;
+  } catch(e){}
+
+  function sortTasks(group){
+    group.sort(function(a,b){
+      if(a.closed !== b.closed) return a.closed ? 1 : -1;
+      if(a.due && b.due) return a.due < b.due ? -1 : 1;
+      if(a.due) return -1;
+      if(b.due) return 1;
+      return 0;
+    });
+    return group;
+  }
+
+  function renderCards(filtered, list){
+    var order = Object.keys(STREAMS);
+    var html = "";
+    order.forEach(function(streamKey){
+      var group = filtered.filter(function(t){ return t.stream === streamKey; });
+      if(group.length === 0) return;
+      sortTasks(group);
+      var meta = STREAMS[streamKey];
+      html += '<div class="group">' +
+        '<div class="group-head"><span class="group-dot" style="background:' + meta.color + '"></span>' +
+        '<span class="group-title">' + escapeHtml(meta.label) + '</span>' +
+        '<span class="group-count">' + group.length + '</span></div>';
+      group.forEach(function(t){
+        var dueInfo = dueChipInfo(t.due, t.closed);
+        var statusClass = t.status.replace(/[^a-z-]/g, "");
+        html += '<div class="task ' + (t.closed ? "is-done" : "") + '" data-id="' + t.id + '">';
+        html += '<div class="task-top"><div class="task-title">' + escapeHtml(t.title) + '</div></div>';
+        html += '<div class="chips">';
+        html += '<span class="chip chip-status ' + statusClass + '">' + escapeHtml(STATUS_LABELS[t.status]) + '</span>';
+        if(dueInfo) html += '<span class="chip ' + dueInfo.cls + '">' + escapeHtml(dueInfo.label) + '</span>';
+        html += '<span class="chip chip-stakeholder">' + escapeHtml(STAKEHOLDERS[t.stakeholder]) + '</span>';
+        if(t.ready) html += '<span class="chip chip-ready">Stakeholder-ready</span>';
+        html += '</div>';
+        html += '<div class="notes" style="display:none">' + (t.body ? escapeHtml(t.body).replace(/\n/g,"<br>") : '<em>No notes.</em>') + '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+    });
+    list.innerHTML = html;
+
+    Array.prototype.forEach.call(list.querySelectorAll(".task"), function(el){
+      el.addEventListener("click", function(){
+        var notes = el.querySelector(".notes");
+        notes.style.display = notes.style.display === "none" ? "block" : "none";
+      });
+    });
+  }
+
+  function renderTable(filtered, list){
+    sortTasks(filtered);
+    var html = '<div class="table-wrap"><table class="task-table"><thead><tr>' +
+      '<th>Task</th><th>Stream</th><th>Stakeholder</th><th>Status</th><th>Due</th><th>Ready</th>' +
+      '</tr></thead><tbody>';
+    filtered.forEach(function(t){
+      var meta = STREAMS[t.stream];
+      var dueInfo = dueChipInfo(t.due, t.closed);
+      var dueText = dueInfo ? dueInfo.label : (t.due ? t.due : "—");
+      var dueClass = dueInfo ? dueInfo.cls.replace("chip-due", "t-due") : "t-due";
+      var statusClass = t.status.replace(/[^a-z-]/g, "");
+      html += '<tr class="' + (t.closed ? "row-done" : "") + '" data-id="' + t.id + '">';
+      html += '<td class="t-title">' + escapeHtml(t.title) + '</td>';
+      html += '<td><span class="t-stream-dot" style="background:' + meta.color + '"></span>' + escapeHtml(meta.label) + '</td>';
+      html += '<td>' + escapeHtml(STAKEHOLDERS[t.stakeholder]) + '</td>';
+      html += '<td><span class="t-status-text ' + statusClass + '">' + escapeHtml(STATUS_LABELS[t.status]) + '</span></td>';
+      html += '<td class="' + dueClass + '">' + escapeHtml(dueText) + '</td>';
+      html += '<td>' + (t.ready ? "✓" : "—") + '</td>';
+      html += '</tr>';
+      html += '<tr class="table-notes-row" data-notes-for="' + t.id + '" style="display:none"><td colspan="6">' +
+        (t.body ? escapeHtml(t.body).replace(/\n/g, "<br>") : "No notes.") + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    list.innerHTML = html;
+
+    Array.prototype.forEach.call(list.querySelectorAll("tbody tr[data-id]"), function(row){
+      row.addEventListener("click", function(){
+        var notesRow = list.querySelector('tr[data-notes-for="' + row.getAttribute("data-id") + '"]');
+        if(notesRow) notesRow.style.display = notesRow.style.display === "none" ? "table-row" : "none";
+      });
+    });
+  }
+
+  function render(){
+    var streamVal = document.getElementById("streamFilter").value;
+    var stakeVal = document.getElementById("stakeholderFilter").value;
+    var statusVal = document.getElementById("statusFilter").value;
+
+    var filtered = allTasks.filter(function(t){
+      if(streamVal && t.stream !== streamVal) return false;
+      if(stakeVal && t.stakeholder !== stakeVal) return false;
+      if(statusVal && t.status !== statusVal) return false;
+      if(!matchesQuickFilter(t)) return false;
+      return true;
+    });
+
+    var list = document.getElementById("list");
+
+    if(allTasks.length === 0){
+      list.innerHTML =
+        '<div class="empty"><div class="empty-icon">&#128203;</div>' +
+        '<h2>Nothing on the list yet</h2>' +
+        '<p>Ask Claude in the "All Things Kerv" project to add your first task, and it\'ll show up here.</p></div>';
+      return;
+    }
+    if(filtered.length === 0){
+      list.innerHTML = '<div class="state-msg">Nothing matches these filters.</div>';
+      return;
+    }
+
+    if(viewMode === "table") renderTable(filtered, list);
+    else renderCards(filtered, list);
+  }
+
+  function setLoadingState(isLoading){
+    var icon = document.getElementById("refreshIcon");
+    if(isLoading) icon.classList.add("spin"); else icon.classList.remove("spin");
+  }
+
+  function load(){
+    allTasks = RAW_TASKS.map(normalizeTask);
+    computeStats(allTasks);
+    render();
+    var b = new Date(BUILT_AT);
+    document.getElementById("subtitle").textContent = isNaN(b) ? "" :
+      "Updated " + b.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " +
+      b.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function refresh(){
+    setLoadingState(true);
+    location.reload();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#viewToggle .pill-btn"), function(btn){
+    if(btn.getAttribute("data-view") === viewMode){
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
+    btn.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#viewToggle .pill-btn"), function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      viewMode = btn.getAttribute("data-view");
+      try { localStorage.setItem("kervtodo_view", viewMode); } catch(e){}
+      render();
+    });
+  });
+
+  document.getElementById("refreshBtn").addEventListener("click", refresh);
+  document.getElementById("streamFilter").addEventListener("change", render);
+  document.getElementById("stakeholderFilter").addEventListener("change", render);
+  document.getElementById("statusFilter").addEventListener("change", render);
+  Array.prototype.forEach.call(document.querySelectorAll("#quickFilters .pill-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#quickFilters .pill-btn"), function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      quickFilter = btn.getAttribute("data-quick");
+      render();
+    });
+  });
+
+  populateFilterOptions();
+  load();
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
