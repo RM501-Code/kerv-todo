@@ -1,5 +1,5 @@
 // Network-first: always shows the latest list when online, last copy when offline.
-const CACHE = "kerv-todo-2026-12-01T16:13:50.132Z";
+const CACHE = "kerv-todo-2026-12-01T16:53:55.272Z";
 const FILES = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/apple-touch-icon.png", "./icons/favicon.png"];
 
 self.addEventListener("install", e => {

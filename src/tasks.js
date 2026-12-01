@@ -251,5 +251,18 @@ export const TASKS = [
     "notes": "Target: Kerv FYQ1 (Apr–Jun 2027), so due by 30 Jun.\n\nRed. Spoken to KCC about existing performance (Abdullah). Waiting to see if current customer work counts towards the requirements.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
     "created": "2026-12-01T16:13:09Z",
     "closed": null
+  },
+
+  {
+    "id": "t19",
+    "title": "CX Translate Voice – business case one-pager",
+    "stream": "cx-translate",
+    "stakeholder": "self",
+    "status": "not-started",
+    "due": null,
+    "ready": false,
+    "notes": "A one-page business case for CX Translate Voice.\n\nRelated: the Voice sales collateral (due 31 Dec) and the CX Translate sales calc (due 31 Dec).",
+    "created": "2026-12-01T16:53:55Z",
+    "closed": null
   }
 ];
