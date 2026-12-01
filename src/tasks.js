@@ -98,19 +98,6 @@ export const TASKS = [
   },
 
   {
-    "id": "t5",
-    "title": "David Groves sign-off: CX Vizz breakeven margin floor",
-    "stream": "cx-vizz",
-    "stakeholder": "david-groves",
-    "status": "not-started",
-    "due": null,
-    "ready": false,
-    "notes": "Confirm with David that breakeven is OK as the lowest margin we'll go to on CX Vizz.\n\nReason: a low CX Vizz price can help win deals for other products.",
-    "created": "2026-12-01T14:59:00Z",
-    "closed": null
-  },
-
-  {
     "id": "t6",
     "title": "CX Translate sales calc",
     "stream": "cx-translate",
@@ -168,9 +155,9 @@ export const TASKS = [
     "stream": "cx-suite",
     "stakeholder": "jas",
     "status": "not-started",
-    "due": null,
+    "due": "2026-12-31",
     "ready": false,
-    "notes": "Set up tracking of CX Suite sales opportunities with Jas (Marketing).\n\nLast update: meeting with Jas was booked for Thu 12 Nov. Add the outcome here.",
+    "notes": "Set up a way to track CX Suite sales opportunities (CX Vizz, CX Email, CX Connect, CX Translate) with Jas in Marketing, so pipeline is visible for reporting.\n\nIt also feeds the pipeline figure in the one-page stat pack and the monthly CX Suite reports.\n\nLast update: meeting with Jas was booked for Thu 12 Nov. Add the outcome here.",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
@@ -183,7 +170,7 @@ export const TASKS = [
     "status": "not-started",
     "due": null,
     "ready": false,
-    "notes": "Nice to have. One slide showing revenue, margin, customer split and pipeline across CX Suite.",
+    "notes": "Nice to have, no deadline. One slide summarising CX Suite at a glance: revenue, margin, customer split and pipeline.\n\nUseful for dropping into the monthly CX Suite reports or exec decks without rebuilding the numbers each time.",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
@@ -194,9 +181,9 @@ export const TASKS = [
     "stream": "cx-translate",
     "stakeholder": "self",
     "status": "not-started",
-    "due": null,
+    "due": "2026-12-31",
     "ready": false,
-    "notes": "Sales collateral for CX Translate Voice now that billing is ready: service description, 2-page overview, sales deck, price list (anything else?).",
+    "notes": "CX Translate Voice is ready to sell: billing is sorted (bills per minute, and Billing can work from the spreadsheet). Sales now need material to sell it with.\n\nNeeded: service description, 2-page overview, sales deck, price list (anything else?).",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
@@ -207,62 +194,62 @@ export const TASKS = [
     "stream": "microsoft-alliance",
     "stakeholder": "self",
     "status": "waiting",
-    "due": null,
+    "due": "2026-12-01",
     "ready": false,
-    "notes": "Heiko is taking the Security exam but hasn't confirmed a date. Chase him in December.",
-    "created": "2026-12-01T16:08:15Z",
-    "closed": null
-  },
-
-  {
-    "id": "t14",
-    "title": "RD Trading (F & SC): follow up with Microsoft",
-    "stream": "microsoft-alliance",
-    "stakeholder": "dan-ovens",
-    "status": "not-started",
-    "due": null,
-    "ready": false,
-    "notes": "Microsoft have said no so far. Follow up with them to see if there's any way forward.",
+    "notes": "ASAP. Heiko is taking the Security exam but hasn't confirmed a date. Chase him for one.\n\nThe exam is needed for a Microsoft specialisation, so a date is needed to plan it into the OSOT tracker.",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
 
   {
     "id": "t15",
-    "title": "Copilot audit",
+    "title": "Frontier – Copilot",
     "stream": "microsoft-alliance",
     "stakeholder": "rufus-grig",
     "status": "in-progress",
     "due": null,
     "ready": false,
-    "notes": "Four strands (status as of mid-Nov):\n• Prereq exams (2): one person taking theirs 13 Nov, chase the other.\n• Evidence: red. See the Copilot tracker for full details.\n• Microsoft Learn modules (2): Stephen to complete.\n• Escalation to Rufus / Jane / Stu: waiting on Rufus's response.\n\nCopilot is also one of the Frontier specialisations, so this feeds the OSOT tracker.",
+    "notes": "Target: FYQ1.\n\nThe Copilot specialisation audit, one of the four parts of Frontier. Stephen Connor owns the audit overall; I track progress and chase.\n\nStatus as of mid-Nov:\n• Prereq exams (2): one person taking theirs 13 Nov, chase the other.\n• Evidence: red. See the Copilot audit tracker for full details.\n• Microsoft Learn modules (2): Stephen to complete.\n• Escalation to Rufus / Jane / Stu: waiting on Rufus's response.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
 
   {
     "id": "t16",
-    "title": "Frontier: choose AI Apps or AI Platform, then organise its audit",
+    "title": "Frontier – AI Apps/Platform",
     "stream": "microsoft-alliance",
     "stakeholder": "self",
     "status": "not-started",
-    "due": null,
+    "due": "2027-01-29",
     "ready": false,
-    "notes": "Pick which of AI Apps / AI Platform to go for, then organise the audit. Do this after the Copilot audit.",
+    "notes": "Decide whether to go for AI Apps or AI Platform, then organise that audit. Start after the Copilot audit.\n\nTo decide: which one we're closer to on performance and skilling, and who can be freed from customer work for it (may need MD approval).\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
 
   {
     "id": "t17",
-    "title": "Frontier: Data Security and Identity & Access Management",
+    "title": "Frontier – Data Security",
     "stream": "microsoft-alliance",
     "stakeholder": "self",
     "status": "waiting",
     "due": null,
     "ready": false,
-    "notes": "Both red. Spoken to KCC about existing performance (Abdullah). Waiting on what that shows.",
+    "notes": "Target: FYQ1.\n\nRed. Spoken to KCC about existing performance (Abdullah). Waiting to see if current customer work counts towards the requirements.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
     "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t18",
+    "title": "Frontier – Identity & Access Management",
+    "stream": "microsoft-alliance",
+    "stakeholder": "self",
+    "status": "waiting",
+    "due": null,
+    "ready": false,
+    "notes": "Red. Spoken to KCC about existing performance (Abdullah). Waiting to see if current customer work counts towards the requirements.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
+    "created": "2026-12-01T16:13:09Z",
     "closed": null
   }
 ];
