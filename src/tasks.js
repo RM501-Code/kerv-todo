@@ -207,9 +207,9 @@ export const TASKS = [
     "stream": "microsoft-alliance",
     "stakeholder": "rufus-grig",
     "status": "in-progress",
-    "due": null,
+    "due": "2027-06-30",
     "ready": false,
-    "notes": "Target: FYQ1.\n\nThe Copilot specialisation audit, one of the four parts of Frontier. Stephen Connor owns the audit overall; I track progress and chase.\n\nStatus as of mid-Nov:\n• Prereq exams (2): one person taking theirs 13 Nov, chase the other.\n• Evidence: red. See the Copilot audit tracker for full details.\n• Microsoft Learn modules (2): Stephen to complete.\n• Escalation to Rufus / Jane / Stu: waiting on Rufus's response.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
+    "notes": "Target: Kerv FYQ1 (Apr–Jun 2027), so due by 30 Jun.\n\nThe Copilot specialisation audit, one of the four parts of Frontier. Stephen Connor owns the audit overall; I track progress and chase.\n\nStatus as of mid-Nov:\n• Prereq exams (2): one person taking theirs 13 Nov, chase the other.\n• Evidence: red. See the Copilot audit tracker for full details.\n• Microsoft Learn modules (2): Stephen to complete.\n• Escalation to Rufus / Jane / Stu: waiting on Rufus's response.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
@@ -233,9 +233,9 @@ export const TASKS = [
     "stream": "microsoft-alliance",
     "stakeholder": "self",
     "status": "waiting",
-    "due": null,
+    "due": "2027-06-30",
     "ready": false,
-    "notes": "Target: FYQ1.\n\nRed. Spoken to KCC about existing performance (Abdullah). Waiting to see if current customer work counts towards the requirements.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
+    "notes": "Target: Kerv FYQ1 (Apr–Jun 2027), so due by 30 Jun.\n\nRed. Spoken to KCC about existing performance (Abdullah). Waiting to see if current customer work counts towards the requirements.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
     "created": "2026-12-01T16:08:15Z",
     "closed": null
   },
@@ -246,9 +246,9 @@ export const TASKS = [
     "stream": "microsoft-alliance",
     "stakeholder": "self",
     "status": "waiting",
-    "due": null,
+    "due": "2027-06-30",
     "ready": false,
-    "notes": "Red. Spoken to KCC about existing performance (Abdullah). Waiting to see if current customer work counts towards the requirements.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
+    "notes": "Target: Kerv FYQ1 (Apr–Jun 2027), so due by 30 Jun.\n\nRed. Spoken to KCC about existing performance (Abdullah). Waiting to see if current customer work counts towards the requirements.\n\nFrontier is the priority Microsoft specialisation for the rest of Microsoft's FY (to July 2027), agreed on the 25 Nov exec call. It's made up of four specialisations: Copilot, AI Apps/Platform, Data Security, and Identity & Access Management. All four are planned in the OSOT tracker.",
     "created": "2026-12-01T16:13:09Z",
     "closed": null
   }
