@@ -8,7 +8,7 @@ Ryan's portfolio to-do dashboard. Read-only web app hosted on GitHub Pages — t
 - **Body** — notes
 - **Open/closed** — open = not done, closed = Done
 - Labels:
-  - `stream:<key>` — one of `microsoft-alliance`, `cx-translate`, `cx-suite`, `cx-consultancy`, `encrypted-sip`, `provisioning`, `admin`, `other` (default `other`)
+  - `stream:<key>` — one of `microsoft-alliance`, `cx-translate`, `cx-vizz`, `cx-email`, `cx-connect`, `cx-suite` (cross-product CX Suite work only, not a catch-all for one product), `cx-consultancy`, `encrypted-sip`, `provisioning`, `admin`, `other` (default `other`)
   - `stakeholder:<key>` — one of `kara-howard`, `david-groves`, `jules-barrow`, `rufus-grig`, `katrina-king`, `gareth-porter`, `dan-ovens`, `gary-muchmore`, `sam`, `cherry`, `braiden`, `taimur`, `jas`, `katie-simmons`, `self` (default `self`)
   - `status:<key>` — one of `not-started`, `in-progress`, `waiting` (ignored once closed, which always means Done)
   - `due:YYYY-MM-DD` — optional due date
