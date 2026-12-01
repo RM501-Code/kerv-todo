@@ -188,6 +188,23 @@
   .t-status-text.waiting{color:var(--amber);}
   .t-status-text.done{color:var(--green);}
   tr.table-notes-row td{background:var(--card-fill);font-size:12.5px;color:var(--text-muted);white-space:pre-wrap;line-height:1.5;}
+  .reports{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px 4px;margin-bottom:18px;}
+  .reports-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .reports-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--purple);}
+  .reports-month{font-size:12px;color:var(--text-muted);font-weight:600;margin-left:auto;}
+  .report{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border);cursor:pointer;}
+  .report:first-of-type{border-top:none;}
+  .report-main{flex:1;min-width:0;}
+  .report-name{font-size:14px;font-weight:600;}
+  .report-meta{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .report-meta.overdue{color:var(--red);font-weight:600;}
+  .report-meta.soon{color:var(--amber);font-weight:600;}
+  .report-notes{font-size:12.5px;color:var(--text-muted);line-height:1.5;white-space:pre-wrap;padding:0 0 8px;}
+  .r-status.not-started{background:var(--card-fill);color:var(--text-muted);}
+  .r-status.in-progress{background:var(--blue-bg);color:var(--blue);}
+  .r-status.nearly-there{background:var(--amber-bg);color:var(--amber);}
+  .r-status.ready{background:var(--green-bg);color:var(--green);}
+  .r-status.sent{background:var(--green);color:#fff;}
 </style>
 </head>
 <body>
@@ -212,6 +229,8 @@
     <div class="stat-card week"><div class="stat-num" id="statWeek">&ndash;</div><div class="stat-label">Due this<br>week</div></div>
     <div class="stat-card done"><div class="stat-num" id="statDone">&ndash;</div><div class="stat-label">Completed<br>this week</div></div>
   </div>
+
+  <div class="reports" id="reports"></div>
 
   <div class="filters" id="quickFilters">
     <button class="pill-btn active" data-quick="all">All</button>
@@ -313,6 +332,40 @@
 
   var RAW_TASKS = /*__TASKS__*/[];
   var BUILT_AT = "/*__BUILT__*/";
+  var REPORTS = /*__REPORTS__*/[];
+  var REPORT_STATUS = { "not-started": "Not started", "in-progress": "In progress", "nearly-there": "Nearly there", "ready": "Ready", "sent": "Sent" };
+
+  function renderReports(){
+    var box = document.getElementById("reports");
+    if(!REPORTS.length){ box.style.display = "none"; return; }
+    var today = new Date();
+    var month = REPORTS[0].month;
+    var mLabel = new Date(month + "-01T00:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    var html = '<div class="reports-head"><span class="reports-title">Monthly reports</span><span class="reports-month">' + escapeHtml(mLabel) + '</span></div>';
+    REPORTS.slice().sort(function(a,b){ return a.dueDay - b.dueDay; }).forEach(function(r){
+      var due = new Date(r.month + "-" + String(r.dueDay).padStart(2,"0") + "T00:00:00");
+      var d = daysBetween(today, due);
+      var dueLabel = due.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+      var cls = "";
+      if(r.status !== "sent"){
+        if(d < 0){ cls = "overdue"; dueLabel = "Overdue · " + dueLabel; }
+        else if(d <= 6){ cls = "soon"; dueLabel = (d === 0 ? "Today · " : d === 1 ? "Tomorrow · " : "Due ") + dueLabel; }
+        else dueLabel = "Due " + dueLabel;
+      } else dueLabel = "Due " + dueLabel;
+      html += '<div class="report" data-r="' + escapeHtml(r.id) + '"><div class="report-main">' +
+        '<div class="report-name">' + escapeHtml(r.name) + '</div>' +
+        '<div class="report-meta ' + cls + '">' + escapeHtml(dueLabel) + ' &middot; ' + escapeHtml(r.audience) + '</div></div>' +
+        '<span class="chip r-status ' + r.status + '">' + escapeHtml(REPORT_STATUS[r.status] || r.status) + '</span></div>' +
+        '<div class="report-notes" data-rn="' + escapeHtml(r.id) + '" style="display:none">' + (r.notes ? escapeHtml(r.notes) : "No notes.") + '</div>';
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".report"), function(el){
+      el.addEventListener("click", function(){
+        var n = box.querySelector('[data-rn="' + el.getAttribute("data-r") + '"]');
+        n.style.display = n.style.display === "none" ? "block" : "none";
+      });
+    });
+  }
 
   function populateFilterOptions(){
     var streamSel = document.getElementById("streamFilter");
@@ -502,6 +555,7 @@
 
   function load(){
     allTasks = RAW_TASKS.map(normalizeTask);
+    renderReports();
     computeStats(allTasks);
     render();
     var b = new Date(BUILT_AT);

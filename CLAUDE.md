@@ -4,7 +4,7 @@ Read-only dashboard on GitHub Pages (repo root, `main`). Live: https://rm501-cod
 Ryan never edits in the app – every add/update/complete is done by Claude in the "All Things Kerv" project.
 
 ## How it's built (same pattern as macs-aus-2027)
-- `src/tasks.js` – THE task list. One object per task. Edit this for any change.
+- `src/tasks.js` – THE task list (and the monthly reports). One object per task. Edit this for any change.
 - `src/app.html` – the page template (UI, filters, cards/table view).
 - `src/sw.js` – service worker template (network-first, works offline).
 - `node build.mjs` – checks every task, then writes `index.html` (tasks baked in) and `sw.js`.
@@ -20,6 +20,12 @@ Ryan never edits in the app – every add/update/complete is done by Claude in t
 - `due` – "YYYY-MM-DD" or null
 - `ready` – stakeholder-ready flag, true/false
 - `created` – ISO timestamp; `closed` – ISO timestamp when set to done, else null
+
+## Monthly reports (`REPORTS` in src/tasks.js)
+- Shown in their own box at the top of the app, not in the task list.
+- Fields: `id`, `name`, `audience`, `dueDay` (1-28), `month` ("YYYY-MM"), `status`, `notes`.
+- `status` – not-started, in-progress, nearly-there, ready, sent.
+- New month: move every `month` on and reset statuses to not-started.
 
 ## Rules
 - Repo is PUBLIC – keep notes free of anything confidential (customer contract values, personal data).

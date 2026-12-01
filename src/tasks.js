@@ -1,5 +1,48 @@
-// Kerv To-Do — the task list. Edit this file, then run: node build.mjs
-// One object per task. See CLAUDE.md for allowed values.
+// Kerv To-Do — the task list and monthly reports. Edit this file, then run: node build.mjs
+// See CLAUDE.md for allowed values.
+
+// Recurring monthly reports. At the start of each month, move `month` on and reset every status to not-started.
+export const REPORTS = [
+  {
+    "id": "r-msft",
+    "name": "Microsoft Alliance",
+    "audience": "Board",
+    "dueDay": 12,
+    "month": "2026-12",
+    "status": "not-started",
+    "notes": ""
+  },
+
+  {
+    "id": "r-pm",
+    "name": "Product Management",
+    "audience": "Kara",
+    "dueDay": 12,
+    "month": "2026-12",
+    "status": "not-started",
+    "notes": ""
+  },
+
+  {
+    "id": "r-cxs",
+    "name": "CX Suite",
+    "audience": "David / Rufus",
+    "dueDay": 13,
+    "month": "2026-12",
+    "status": "not-started",
+    "notes": "Use the So What / Now What format once the template is built."
+  },
+
+  {
+    "id": "r-cxp",
+    "name": "CX Suite Performance",
+    "audience": "Jules / Rufus",
+    "dueDay": 17,
+    "month": "2026-12",
+    "status": "not-started",
+    "notes": ""
+  }
+];
 
 export const TASKS = [
   {
@@ -88,7 +131,7 @@ export const TASKS = [
     "status": "waiting",
     "due": null,
     "ready": false,
-    "notes": "On hold until David Groves and the Dev team finish checking whether it's feasible.",
+    "notes": "On hold. David Groves is building the business case, and the Dev team are checking whether it's feasible.",
     "created": "2026-12-01T14:59:30Z",
     "closed": null
   },
@@ -116,6 +159,110 @@ export const TASKS = [
     "ready": false,
     "notes": "Run real CX Translate customers through the sales calc to show the margin on each and confirm the cost logic holds up outside test cases.",
     "created": "2026-12-01T16:04:33Z",
+    "closed": null
+  },
+
+  {
+    "id": "t10",
+    "title": "CX Suite opportunity tracking",
+    "stream": "cx-suite",
+    "stakeholder": "jas",
+    "status": "not-started",
+    "due": null,
+    "ready": false,
+    "notes": "Set up tracking of CX Suite sales opportunities with Jas (Marketing).\n\nLast update: meeting with Jas was booked for Thu 12 Nov. Add the outcome here.",
+    "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t11",
+    "title": "CX Suite one-page stat pack",
+    "stream": "cx-suite",
+    "stakeholder": "self",
+    "status": "not-started",
+    "due": null,
+    "ready": false,
+    "notes": "Nice to have. One slide showing revenue, margin, customer split and pipeline across CX Suite.",
+    "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t12",
+    "title": "CX Translate Voice collateral",
+    "stream": "cx-translate",
+    "stakeholder": "self",
+    "status": "not-started",
+    "due": null,
+    "ready": false,
+    "notes": "Sales collateral for CX Translate Voice now that billing is ready: service description, 2-page overview, sales deck, price list (anything else?).",
+    "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t13",
+    "title": "Security exam (Heiko)",
+    "stream": "microsoft-alliance",
+    "stakeholder": "self",
+    "status": "waiting",
+    "due": null,
+    "ready": false,
+    "notes": "Heiko is taking the Security exam but hasn't confirmed a date. Chase him in December.",
+    "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t14",
+    "title": "RD Trading (F & SC): follow up with Microsoft",
+    "stream": "microsoft-alliance",
+    "stakeholder": "dan-ovens",
+    "status": "not-started",
+    "due": null,
+    "ready": false,
+    "notes": "Microsoft have said no so far. Follow up with them to see if there's any way forward.",
+    "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t15",
+    "title": "Copilot audit",
+    "stream": "microsoft-alliance",
+    "stakeholder": "rufus-grig",
+    "status": "in-progress",
+    "due": null,
+    "ready": false,
+    "notes": "Four strands (status as of mid-Nov):\n• Prereq exams (2): one person taking theirs 13 Nov, chase the other.\n• Evidence: red. See the Copilot tracker for full details.\n• Microsoft Learn modules (2): Stephen to complete.\n• Escalation to Rufus / Jane / Stu: waiting on Rufus's response.\n\nCopilot is also one of the Frontier specialisations, so this feeds the OSOT tracker.",
+    "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t16",
+    "title": "Frontier: choose AI Apps or AI Platform, then organise its audit",
+    "stream": "microsoft-alliance",
+    "stakeholder": "self",
+    "status": "not-started",
+    "due": null,
+    "ready": false,
+    "notes": "Pick which of AI Apps / AI Platform to go for, then organise the audit. Do this after the Copilot audit.",
+    "created": "2026-12-01T16:08:15Z",
+    "closed": null
+  },
+
+  {
+    "id": "t17",
+    "title": "Frontier: Data Security and Identity & Access Management",
+    "stream": "microsoft-alliance",
+    "stakeholder": "self",
+    "status": "waiting",
+    "due": null,
+    "ready": false,
+    "notes": "Both red. Spoken to KCC about existing performance (Abdullah). Waiting on what that shows.",
+    "created": "2026-12-01T16:08:15Z",
     "closed": null
   }
 ];

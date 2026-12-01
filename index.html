@@ -188,6 +188,23 @@
   .t-status-text.waiting{color:var(--amber);}
   .t-status-text.done{color:var(--green);}
   tr.table-notes-row td{background:var(--card-fill);font-size:12.5px;color:var(--text-muted);white-space:pre-wrap;line-height:1.5;}
+  .reports{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px 4px;margin-bottom:18px;}
+  .reports-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .reports-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--purple);}
+  .reports-month{font-size:12px;color:var(--text-muted);font-weight:600;margin-left:auto;}
+  .report{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border);cursor:pointer;}
+  .report:first-of-type{border-top:none;}
+  .report-main{flex:1;min-width:0;}
+  .report-name{font-size:14px;font-weight:600;}
+  .report-meta{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .report-meta.overdue{color:var(--red);font-weight:600;}
+  .report-meta.soon{color:var(--amber);font-weight:600;}
+  .report-notes{font-size:12.5px;color:var(--text-muted);line-height:1.5;white-space:pre-wrap;padding:0 0 8px;}
+  .r-status.not-started{background:var(--card-fill);color:var(--text-muted);}
+  .r-status.in-progress{background:var(--blue-bg);color:var(--blue);}
+  .r-status.nearly-there{background:var(--amber-bg);color:var(--amber);}
+  .r-status.ready{background:var(--green-bg);color:var(--green);}
+  .r-status.sent{background:var(--green);color:#fff;}
 </style>
 </head>
 <body>
@@ -212,6 +229,8 @@
     <div class="stat-card week"><div class="stat-num" id="statWeek">&ndash;</div><div class="stat-label">Due this<br>week</div></div>
     <div class="stat-card done"><div class="stat-num" id="statDone">&ndash;</div><div class="stat-label">Completed<br>this week</div></div>
   </div>
+
+  <div class="reports" id="reports"></div>
 
   <div class="filters" id="quickFilters">
     <button class="pill-btn active" data-quick="all">All</button>
@@ -311,8 +330,42 @@
     };
   }
 
-  var RAW_TASKS = [{"id":"t1","title":"Build So What / Now What template","stream":"cx-suite","stakeholder":"kara-howard","status":"in-progress","due":"2026-12-08","ready":false,"notes":"Rework the CX Suite monthly report so each section goes Data → So What → Now What, instead of just listing numbers (Kara's feedback).\n\nIt also needs to work as a template the rest of the team can reuse: an Excel data/summary layer plus a matching PowerPoint.\n\nNext step: agree with the team which metrics each product needs.","created":"2026-12-01T14:52:57Z","closed":null},{"id":"t2","title":"Prep for 2b review meeting with Kara","stream":"admin","stakeholder":"kara-howard","status":"not-started","due":"2026-12-10","ready":false,"notes":"Get ready for the Level 2b review conversation with Kara.\n\nThe review is mid-December. 10 Dec is my own target, not a deadline from Kara.","created":"2026-12-01T14:58:00Z","closed":null},{"id":"t3","title":"MSFT OSOT tracker","stream":"microsoft-alliance","stakeholder":"self","status":"not-started","due":"2027-01-12","ready":false,"notes":"One tracker to plan Microsoft specialisation work up to July 2027, with Frontier as the priority (agreed on the 25 Nov exec call).\n\nSheets: all 4 specialisations together, an audit breakdown for each plus the Frontier audit, exam/skill overlap, renewals, and an exec summary.\n\nPurpose: show what people and time are needed, when, who can do it, and where MD approval is needed to pull people off customer work.","created":"2026-12-01T14:58:30Z","closed":null},{"id":"t4","title":"CX Vizz sales calc","stream":"cx-vizz","stakeholder":"self","status":"not-started","due":"2026-12-31","ready":false,"notes":"Build the CX Vizz sales calc: hosting cost tiers, RRP, margin floor, and a margin check for sales to use.\n\nChecking it against real customers is a separate task.","created":"2026-12-01T14:58:45Z","closed":null},{"id":"t5","title":"David Groves sign-off: CX Vizz breakeven margin floor","stream":"cx-vizz","stakeholder":"david-groves","status":"not-started","due":null,"ready":false,"notes":"Confirm with David that breakeven is OK as the lowest margin we'll go to on CX Vizz.\n\nReason: a low CX Vizz price can help win deals for other products.","created":"2026-12-01T14:59:00Z","closed":null},{"id":"t6","title":"CX Translate sales calc","stream":"cx-translate","stakeholder":"self","status":"not-started","due":"2026-12-31","ready":false,"notes":"Build the CX Translate sales calc using the same structure as CX Vizz: hosting cost tiers, RRP, margin floor, and a margin check for sales to use.","created":"2026-12-01T14:59:15Z","closed":null},{"id":"t7","title":"CX Vizz Report Writing Service","stream":"cx-vizz","stakeholder":"david-groves","status":"waiting","due":null,"ready":false,"notes":"On hold until David Groves and the Dev team finish checking whether it's feasible.","created":"2026-12-01T14:59:30Z","closed":null},{"id":"t8","title":"CX Vizz customer margin breakdown","stream":"cx-vizz","stakeholder":"self","status":"not-started","due":"2027-01-31","ready":false,"notes":"Run 2–3 real CX Vizz customers through the sales calc to show the margin on each and confirm the cost logic holds up outside test cases.","created":"2026-12-01T16:04:33Z","closed":null},{"id":"t9","title":"CX Translate customer margin breakdown","stream":"cx-translate","stakeholder":"self","status":"not-started","due":"2027-01-31","ready":false,"notes":"Run real CX Translate customers through the sales calc to show the margin on each and confirm the cost logic holds up outside test cases.","created":"2026-12-01T16:04:33Z","closed":null}];
-  var BUILT_AT = "2026-12-01T16:05:06.189Z";
+  var RAW_TASKS = [{"id":"t1","title":"Build So What / Now What template","stream":"cx-suite","stakeholder":"kara-howard","status":"in-progress","due":"2026-12-08","ready":false,"notes":"Rework the CX Suite monthly report so each section goes Data → So What → Now What, instead of just listing numbers (Kara's feedback).\n\nIt also needs to work as a template the rest of the team can reuse: an Excel data/summary layer plus a matching PowerPoint.\n\nNext step: agree with the team which metrics each product needs.","created":"2026-12-01T14:52:57Z","closed":null},{"id":"t2","title":"Prep for 2b review meeting with Kara","stream":"admin","stakeholder":"kara-howard","status":"not-started","due":"2026-12-10","ready":false,"notes":"Get ready for the Level 2b review conversation with Kara.\n\nThe review is mid-December. 10 Dec is my own target, not a deadline from Kara.","created":"2026-12-01T14:58:00Z","closed":null},{"id":"t3","title":"MSFT OSOT tracker","stream":"microsoft-alliance","stakeholder":"self","status":"not-started","due":"2027-01-12","ready":false,"notes":"One tracker to plan Microsoft specialisation work up to July 2027, with Frontier as the priority (agreed on the 25 Nov exec call).\n\nSheets: all 4 specialisations together, an audit breakdown for each plus the Frontier audit, exam/skill overlap, renewals, and an exec summary.\n\nPurpose: show what people and time are needed, when, who can do it, and where MD approval is needed to pull people off customer work.","created":"2026-12-01T14:58:30Z","closed":null},{"id":"t4","title":"CX Vizz sales calc","stream":"cx-vizz","stakeholder":"self","status":"not-started","due":"2026-12-31","ready":false,"notes":"Build the CX Vizz sales calc: hosting cost tiers, RRP, margin floor, and a margin check for sales to use.\n\nChecking it against real customers is a separate task.","created":"2026-12-01T14:58:45Z","closed":null},{"id":"t5","title":"David Groves sign-off: CX Vizz breakeven margin floor","stream":"cx-vizz","stakeholder":"david-groves","status":"not-started","due":null,"ready":false,"notes":"Confirm with David that breakeven is OK as the lowest margin we'll go to on CX Vizz.\n\nReason: a low CX Vizz price can help win deals for other products.","created":"2026-12-01T14:59:00Z","closed":null},{"id":"t6","title":"CX Translate sales calc","stream":"cx-translate","stakeholder":"self","status":"not-started","due":"2026-12-31","ready":false,"notes":"Build the CX Translate sales calc using the same structure as CX Vizz: hosting cost tiers, RRP, margin floor, and a margin check for sales to use.","created":"2026-12-01T14:59:15Z","closed":null},{"id":"t7","title":"CX Vizz Report Writing Service","stream":"cx-vizz","stakeholder":"david-groves","status":"waiting","due":null,"ready":false,"notes":"On hold. David Groves is building the business case, and the Dev team are checking whether it's feasible.","created":"2026-12-01T14:59:30Z","closed":null},{"id":"t8","title":"CX Vizz customer margin breakdown","stream":"cx-vizz","stakeholder":"self","status":"not-started","due":"2027-01-31","ready":false,"notes":"Run 2–3 real CX Vizz customers through the sales calc to show the margin on each and confirm the cost logic holds up outside test cases.","created":"2026-12-01T16:04:33Z","closed":null},{"id":"t9","title":"CX Translate customer margin breakdown","stream":"cx-translate","stakeholder":"self","status":"not-started","due":"2027-01-31","ready":false,"notes":"Run real CX Translate customers through the sales calc to show the margin on each and confirm the cost logic holds up outside test cases.","created":"2026-12-01T16:04:33Z","closed":null},{"id":"t10","title":"CX Suite opportunity tracking","stream":"cx-suite","stakeholder":"jas","status":"not-started","due":null,"ready":false,"notes":"Set up tracking of CX Suite sales opportunities with Jas (Marketing).\n\nLast update: meeting with Jas was booked for Thu 12 Nov. Add the outcome here.","created":"2026-12-01T16:08:15Z","closed":null},{"id":"t11","title":"CX Suite one-page stat pack","stream":"cx-suite","stakeholder":"self","status":"not-started","due":null,"ready":false,"notes":"Nice to have. One slide showing revenue, margin, customer split and pipeline across CX Suite.","created":"2026-12-01T16:08:15Z","closed":null},{"id":"t12","title":"CX Translate Voice collateral","stream":"cx-translate","stakeholder":"self","status":"not-started","due":null,"ready":false,"notes":"Sales collateral for CX Translate Voice now that billing is ready: service description, 2-page overview, sales deck, price list (anything else?).","created":"2026-12-01T16:08:15Z","closed":null},{"id":"t13","title":"Security exam (Heiko)","stream":"microsoft-alliance","stakeholder":"self","status":"waiting","due":null,"ready":false,"notes":"Heiko is taking the Security exam but hasn't confirmed a date. Chase him in December.","created":"2026-12-01T16:08:15Z","closed":null},{"id":"t14","title":"RD Trading (F & SC): follow up with Microsoft","stream":"microsoft-alliance","stakeholder":"dan-ovens","status":"not-started","due":null,"ready":false,"notes":"Microsoft have said no so far. Follow up with them to see if there's any way forward.","created":"2026-12-01T16:08:15Z","closed":null},{"id":"t15","title":"Copilot audit","stream":"microsoft-alliance","stakeholder":"rufus-grig","status":"in-progress","due":null,"ready":false,"notes":"Four strands (status as of mid-Nov):\n• Prereq exams (2): one person taking theirs 13 Nov, chase the other.\n• Evidence: red. See the Copilot tracker for full details.\n• Microsoft Learn modules (2): Stephen to complete.\n• Escalation to Rufus / Jane / Stu: waiting on Rufus's response.\n\nCopilot is also one of the Frontier specialisations, so this feeds the OSOT tracker.","created":"2026-12-01T16:08:15Z","closed":null},{"id":"t16","title":"Frontier: choose AI Apps or AI Platform, then organise its audit","stream":"microsoft-alliance","stakeholder":"self","status":"not-started","due":null,"ready":false,"notes":"Pick which of AI Apps / AI Platform to go for, then organise the audit. Do this after the Copilot audit.","created":"2026-12-01T16:08:15Z","closed":null},{"id":"t17","title":"Frontier: Data Security and Identity & Access Management","stream":"microsoft-alliance","stakeholder":"self","status":"waiting","due":null,"ready":false,"notes":"Both red. Spoken to KCC about existing performance (Abdullah). Waiting on what that shows.","created":"2026-12-01T16:08:15Z","closed":null}];
+  var BUILT_AT = "2026-12-01T16:08:15.063Z";
+  var REPORTS = [{"id":"r-msft","name":"Microsoft Alliance","audience":"Board","dueDay":12,"month":"2026-12","status":"not-started","notes":""},{"id":"r-pm","name":"Product Management","audience":"Kara","dueDay":12,"month":"2026-12","status":"not-started","notes":""},{"id":"r-cxs","name":"CX Suite","audience":"David / Rufus","dueDay":13,"month":"2026-12","status":"not-started","notes":"Use the So What / Now What format once the template is built."},{"id":"r-cxp","name":"CX Suite Performance","audience":"Jules / Rufus","dueDay":17,"month":"2026-12","status":"not-started","notes":""}];
+  var REPORT_STATUS = { "not-started": "Not started", "in-progress": "In progress", "nearly-there": "Nearly there", "ready": "Ready", "sent": "Sent" };
+
+  function renderReports(){
+    var box = document.getElementById("reports");
+    if(!REPORTS.length){ box.style.display = "none"; return; }
+    var today = new Date();
+    var month = REPORTS[0].month;
+    var mLabel = new Date(month + "-01T00:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    var html = '<div class="reports-head"><span class="reports-title">Monthly reports</span><span class="reports-month">' + escapeHtml(mLabel) + '</span></div>';
+    REPORTS.slice().sort(function(a,b){ return a.dueDay - b.dueDay; }).forEach(function(r){
+      var due = new Date(r.month + "-" + String(r.dueDay).padStart(2,"0") + "T00:00:00");
+      var d = daysBetween(today, due);
+      var dueLabel = due.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+      var cls = "";
+      if(r.status !== "sent"){
+        if(d < 0){ cls = "overdue"; dueLabel = "Overdue · " + dueLabel; }
+        else if(d <= 6){ cls = "soon"; dueLabel = (d === 0 ? "Today · " : d === 1 ? "Tomorrow · " : "Due ") + dueLabel; }
+        else dueLabel = "Due " + dueLabel;
+      } else dueLabel = "Due " + dueLabel;
+      html += '<div class="report" data-r="' + escapeHtml(r.id) + '"><div class="report-main">' +
+        '<div class="report-name">' + escapeHtml(r.name) + '</div>' +
+        '<div class="report-meta ' + cls + '">' + escapeHtml(dueLabel) + ' &middot; ' + escapeHtml(r.audience) + '</div></div>' +
+        '<span class="chip r-status ' + r.status + '">' + escapeHtml(REPORT_STATUS[r.status] || r.status) + '</span></div>' +
+        '<div class="report-notes" data-rn="' + escapeHtml(r.id) + '" style="display:none">' + (r.notes ? escapeHtml(r.notes) : "No notes.") + '</div>';
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".report"), function(el){
+      el.addEventListener("click", function(){
+        var n = box.querySelector('[data-rn="' + el.getAttribute("data-r") + '"]');
+        n.style.display = n.style.display === "none" ? "block" : "none";
+      });
+    });
+  }
 
   function populateFilterOptions(){
     var streamSel = document.getElementById("streamFilter");
@@ -502,6 +555,7 @@
 
   function load(){
     allTasks = RAW_TASKS.map(normalizeTask);
+    renderReports();
     computeStats(allTasks);
     render();
     var b = new Date(BUILT_AT);
