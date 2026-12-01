@@ -17,13 +17,13 @@ export const TASKS = [
 
   {
     "id": "t2",
-    "title": "Agree a fixed date with Kara for 2b review",
+    "title": "Prep for 2b review meeting with Kara",
     "stream": "admin",
     "stakeholder": "kara-howard",
     "status": "not-started",
     "due": "2026-12-10",
     "ready": false,
-    "notes": "Need a locked-in date with Kara for the Level 2b review conversation. Review window is mid-December — this due date (next Thursday, 10 Dec) is a self-set target to force the ask this week, not an official deadline from Kara.",
+    "notes": "Prepare for the Level 2b review conversation with Kara. Review window is mid-December; the 10 Dec due date is a self-set target, not an official deadline from Kara.",
     "created": "2026-12-01T14:58:00Z",
     "closed": null
   },
