@@ -10,7 +10,7 @@ export const TASKS = [
     "status": "in-progress",
     "due": "2026-12-08",
     "ready": false,
-    "notes": "Following Kara's feedback ahead of the pre-call: reframe the CX Suite monthly deck around Data | So What | Now What instead of data recitation. Scope has expanded — also needs to work as a template the rest of the team can reuse for their own products (Excel data/summary layer + matching PowerPoint template).\n\nNext: confirm exact fields/metrics per product with the team, then build.",
+    "notes": "Rework the CX Suite monthly report so each section goes Data → So What → Now What, instead of just listing numbers (Kara's feedback).\n\nIt also needs to work as a template the rest of the team can reuse: an Excel data/summary layer plus a matching PowerPoint.\n\nNext step: agree with the team which metrics each product needs.",
     "created": "2026-12-01T14:52:57Z",
     "closed": null
   },
@@ -23,7 +23,7 @@ export const TASKS = [
     "status": "not-started",
     "due": "2026-12-10",
     "ready": false,
-    "notes": "Prepare for the Level 2b review conversation with Kara. Review window is mid-December; the 10 Dec due date is a self-set target, not an official deadline from Kara.",
+    "notes": "Get ready for the Level 2b review conversation with Kara.\n\nThe review is mid-December. 10 Dec is my own target, not a deadline from Kara.",
     "created": "2026-12-01T14:58:00Z",
     "closed": null
   },
@@ -36,7 +36,7 @@ export const TASKS = [
     "status": "not-started",
     "due": "2027-01-12",
     "ready": false,
-    "notes": "Committed action from the 25 Nov exec call (Ryan, Dan Ovens, Malcolm Cathcart, Rufus Grig, Aaron Langley), which confirmed Frontier as the priority specialisation for the rest of MSFT's FY (to July 2027). Tracker needs: one sheet combining the 4 specialisations, audit breakdowns per specialisation plus overall Frontier audit, exam/skill overlap mapping, a renewals sheet, and an exec-summary sheet. Goal: know what resources are needed, when, who can take them, and where MD-level approval is needed to pull people off customer work in advance.",
+    "notes": "One tracker to plan Microsoft specialisation work up to July 2027, with Frontier as the priority (agreed on the 25 Nov exec call).\n\nSheets: all 4 specialisations together, an audit breakdown for each plus the Frontier audit, exam/skill overlap, renewals, and an exec summary.\n\nPurpose: show what people and time are needed, when, who can do it, and where MD approval is needed to pull people off customer work.",
     "created": "2026-12-01T14:58:30Z",
     "closed": null
   },
@@ -49,20 +49,20 @@ export const TASKS = [
     "status": "not-started",
     "due": "2026-12-31",
     "ready": false,
-    "notes": "Build the CX Vizz sales calc (margin/hosting-cost logic). Customer margin breakdown is a separate task.",
+    "notes": "Build the CX Vizz sales calc: hosting cost tiers, RRP, margin floor, and a margin check for sales to use.\n\nChecking it against real customers is a separate task.",
     "created": "2026-12-01T14:58:45Z",
     "closed": null
   },
 
   {
     "id": "t5",
-    "title": "Get David Groves' sign-off on CX Vizz breakeven margin floor",
+    "title": "David Groves sign-off: CX Vizz breakeven margin floor",
     "stream": "cx-vizz",
     "stakeholder": "david-groves",
     "status": "not-started",
     "due": null,
     "ready": false,
-    "notes": "Confirm with David that breakeven is acceptable as the margin floor for CX Vizz (rationale: it can act as a deal sweetener for other products).",
+    "notes": "Confirm with David that breakeven is OK as the lowest margin we'll go to on CX Vizz.\n\nReason: a low CX Vizz price can help win deals for other products.",
     "created": "2026-12-01T14:59:00Z",
     "closed": null
   },
@@ -75,7 +75,7 @@ export const TASKS = [
     "status": "not-started",
     "due": "2026-12-31",
     "ready": false,
-    "notes": "Build the same cost/pricing/sales-calc structure used for CX Vizz (tiered hosting cost table, RRP reference, margin-floor logic, sales margin-check tab) for CX Translate, per the original sequencing plan.",
+    "notes": "Build the CX Translate sales calc using the same structure as CX Vizz: hosting cost tiers, RRP, margin floor, and a margin check for sales to use.",
     "created": "2026-12-01T14:59:15Z",
     "closed": null
   },
@@ -88,7 +88,7 @@ export const TASKS = [
     "status": "waiting",
     "due": null,
     "ready": false,
-    "notes": "On hold, waiting on David Groves / the Dev team's feasibility research before this can move.",
+    "notes": "On hold until David Groves and the Dev team finish checking whether it's feasible.",
     "created": "2026-12-01T14:59:30Z",
     "closed": null
   },
@@ -101,7 +101,7 @@ export const TASKS = [
     "status": "not-started",
     "due": "2027-01-31",
     "ready": false,
-    "notes": "",
+    "notes": "Run 2–3 real CX Vizz customers through the sales calc to show the margin on each and confirm the cost logic holds up outside test cases.",
     "created": "2026-12-01T16:04:33Z",
     "closed": null
   },
@@ -114,7 +114,7 @@ export const TASKS = [
     "status": "not-started",
     "due": "2027-01-31",
     "ready": false,
-    "notes": "",
+    "notes": "Run real CX Translate customers through the sales calc to show the margin on each and confirm the cost logic holds up outside test cases.",
     "created": "2026-12-01T16:04:33Z",
     "closed": null
   }
