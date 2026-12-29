@@ -271,10 +271,10 @@ export const TASKS = [
     "title": "CXT Voice in NPI Hub",
     "stream": "cx-translate",
     "stakeholder": "self",
-    "status": "not-started",
-    "due": "2027-01-01",
+    "status": "waiting",
+    "due": null,
     "ready": false,
-    "notes": "Get CX Translate Voice listed in the NPI Hub.",
+    "notes": "Draft of the NPI Gate 2 business case one-pager is done. Blocked on the CX Translate sales calc (t6) for the financial case (investment, Year 1 revenue/GP, payback, ROI). Needs completing/polishing once t6 lands \u2014 no rush.",
     "created": "2026-12-29T09:59:02Z",
     "closed": null
   },
