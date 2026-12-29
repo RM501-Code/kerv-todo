@@ -264,5 +264,57 @@ export const TASKS = [
     "notes": "A one-page business case for CX Translate Voice.\n\nRelated: the Voice sales collateral (due 31 Dec) and the CX Translate sales calc (due 31 Dec).",
     "created": "2026-12-01T16:53:55Z",
     "closed": null
+  },
+
+  {
+    "id": "t20",
+    "title": "CXT Voice in NPI Hub",
+    "stream": "cx-translate",
+    "stakeholder": "self",
+    "status": "not-started",
+    "due": "2027-01-01",
+    "ready": false,
+    "notes": "Get CX Translate Voice listed in the NPI Hub.",
+    "created": "2026-12-29T09:59:02Z",
+    "closed": null
+  },
+
+  {
+    "id": "t21",
+    "title": "Breakdown by customer (CX Vizz + CX Translate)",
+    "stream": "cx-suite",
+    "stakeholder": "self",
+    "status": "not-started",
+    "due": "2027-01-01",
+    "ready": false,
+    "notes": "Likely a nearer-term cut of the full customer margin breakdown (t8/t9, due 31 Jan) — check whether this replaces that deadline or is a separate, smaller ask.",
+    "created": "2026-12-29T09:59:02Z",
+    "closed": null
+  },
+
+  {
+    "id": "t22",
+    "title": "Discount for H&M",
+    "stream": "cx-translate",
+    "stakeholder": "self",
+    "status": "not-started",
+    "due": "2027-01-01",
+    "ready": false,
+    "notes": "Follows on from the H&M QBR (Dec 2026).",
+    "created": "2026-12-29T09:59:02Z",
+    "closed": null
+  },
+
+  {
+    "id": "t23",
+    "title": "Improved reporting deck",
+    "stream": "cx-suite",
+    "stakeholder": "kara-howard",
+    "status": "not-started",
+    "due": "2027-01-01",
+    "ready": false,
+    "notes": "Check whether this is the So What / Now What template (t1) or the actual CX Suite monthly deck itself.",
+    "created": "2026-12-29T09:59:02Z",
+    "closed": null
   }
 ];
